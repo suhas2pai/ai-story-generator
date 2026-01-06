@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ai-story-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_PATH
+        value: /opt/render/project/data/database.db
+    disk:
+      name: data
+      mountPath: /opt/render/project/data
+      sizeGB: 1
